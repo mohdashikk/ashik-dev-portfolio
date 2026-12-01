@@ -40,7 +40,7 @@ export function Contact() {
     <section id="contact" className="contact">
       <div className="mono muted contact__cmd">$ mail --to ashik</div>
       <a href={`mailto:${links.email}`} className="disp contact__big">
-        SAY <span className="accent">HELLO</span><span className="outline"> →</span>
+        SAY <span className="nowrap"><span className="accent">HELLO</span><span className="outline"> →</span></span>
       </a>
       <div className="mono contact__links">
         <a href={`mailto:${links.email}`}>{links.email}</a>
@@ -66,7 +66,7 @@ export function Dock({ onReplay }: { onReplay: () => void }) {
       <footer className="mono footer">
         <span>© 2026 Ashik Rahman</span>
         <span>designed and maintained by a human — for now</span>
-        <span>hosted on Cloudflare Workers</span>
+        <span>hosted on Cloudflare</span>
         <button type="button" className="pill-btn pill-btn--muted" onClick={onReplay}>↻ replay boot</button>
       </footer>
     </>

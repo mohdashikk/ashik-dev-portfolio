@@ -10,7 +10,7 @@ function Chat() {
     <div className="win chat" style={{ '--tilt': '-0.4deg' } as CSSProperties}>
       <div className="window__bar mono">
         <SparkIcon stroke="#B9A6FF" />
-        <span className="chat__name">ash.ai</span><span>— portfolio assistant</span>
+        <span className="chat__name">ash.ai</span><span className="hide-sm">— portfolio assistant</span>
         <span className="chat__badge">live in phase 3</span>
       </div>
       <div className="chat__body" aria-live="polite">
