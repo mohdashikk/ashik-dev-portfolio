@@ -8,7 +8,7 @@ export default function TopNav() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     const navs = [
-        { id: "home",       label: "home" },
+        { id: "homeeeeee",       label: "homeeeeee" },
         { id: "works",      label: "works" },
         { id: "skills",     label: "skills" },
         { id: "about-me",   label: "about-me" },
