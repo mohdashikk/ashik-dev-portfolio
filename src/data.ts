@@ -12,6 +12,16 @@ export const links = {
   resume: '#',
 }
 
+/** Lays names out in aligned rows, the way `ls` prints a directory. */
+function lsColumns(names: string[], perRow = 4): string[] {
+  const width = Math.max(...names.map((n) => n.length)) + 2
+  const rows: string[] = []
+  for (let i = 0; i < names.length; i += perRow) {
+    rows.push(names.slice(i, i + perRow).map((n) => n.padEnd(width)).join('').trimEnd())
+  }
+  return rows
+}
+
 export const terminalOutput: Record<string, string[]> = {
   'whoami': [
     'Muhammed Ashik A',
@@ -21,14 +31,11 @@ export const terminalOutput: Record<string, string[]> = {
     'experience .. 5+ years',
     'status ...... open to new roles ✓',
   ],
-  'ls skills/': [
-    'frontend/  react  next.js  angular  typescript  javascript',
-    'state/     redux',
-    'styling/   tailwind  sass  less  material-ui  html/css',
-    'backend/   node  express  mysql',
-    'tools/     figma  git/github  vercel  ci-cd  agile',
-    'learning/  llm-agents  tool-calling  rag',
-  ],
+  'ls skills/': lsColumns([
+    'typescript/', 'react/', 'next.js/', 'angular/',
+    'redux/', 'tailwind-css/', 'node.js/', 'mysql/',
+    'figma/', 'ai-agents/', 'tool-calling/', 'rag/',
+  ]),
   'ls ai/': [
     '# personal projects — built outside work',
     'ai-fulfillment-copilot/   # capstone, in progress',
@@ -37,13 +44,14 @@ export const terminalOutput: Record<string, string[]> = {
     'ash.ai/                   # the chat below ↓',
   ],
   'cat career.log': [
-    '2023–now   Front-End Developer',
+    '2023–now   Front-End Engineer @ eGlobe',
     '           order-management & fulfillment SaaS · React · TypeScript',
-    '2022–2023  Front-End Developer',
+    '2022–2023  Front-End Developer @ DataGuard NXT',
     '           React & Angular web apps · TypeScript',
-    '2020–2022  UI/UX Designer',
+    '2020–2022  UI/UX Developer @ Code9 Tech',
+    '           design → HTML · CSS · JavaScript interfaces',
+    '2019       UI/UX Designer @ Hashwide, Kochi',
     '           wireframes · prototypes · design systems in Figma',
-    '2015–2019  Bachelor’s degree + Diploma in Web Technologies',
   ],
   'contact': [
     `email ...... ${links.email}`,
@@ -145,13 +153,25 @@ export const humanLog: [string, string][] = [
 ]
 
 export const heroChips = ['5+ yrs', 'React · Next.js', 'TypeScript', 'Angular', 'Figma → UI', 'Node · Express · MySQL', 'Trivandrum, Kerala']
+export const heroAiChips = ['AI FDE in training', 'Agentic coding', 'LLM agents', 'Tool-calling · RAG']
 
-export const bootLines: [ 'ok' | 'boot' | 'wait', string][] = [
-  ['ok', 'loading portfolio…'],
-  ['ok', 'loading 5+ years of UI — design → front-end → AI'],
-  ['ok', 'connecting to ashikrahman.in on Cloudflare'],
-  ['boot', 'Scout + Scribe — phase 1, in build'],
-  ['wait', 'Shipper + Watchdog — coming online in phase 2–3'],
-  ['ok', 'human approval gate: Ashik ✓'],
-  ['ok', 'ready. welcome in.'],
+export type BootStep = {
+  name: string
+  tag: '' | 'agent' | 'human'
+  showAt: number
+  doneAt: number
+  working: string
+  done: string
+  live: boolean
+}
+
+/** Boot splash script: each row appears at `showAt` ticks and resolves at `doneAt`. */
+export const BOOT_TICKS = 24
+export const bootSteps: BootStep[] = [
+  { name: 'system', tag: '', showAt: 0, doneAt: 3, working: 'loading portfolio + 4 AI agents…', done: 'portfolio loaded', live: true },
+  { name: 'Scout', tag: 'agent', showAt: 3, doneAt: 8, working: 'scanning GitHub & roadmap…', done: 'found new activity', live: true },
+  { name: 'Scribe', tag: 'agent', showAt: 8, doneAt: 13, working: 'drafting site updates…', done: 'updates ready for review', live: true },
+  { name: 'Shipper', tag: 'agent', showAt: 13, doneAt: 14, working: '', done: 'standing by · phase 2', live: false },
+  { name: 'Watchdog', tag: 'agent', showAt: 15, doneAt: 16, working: '', done: 'standing by · phase 3', live: false },
+  { name: 'Ashik', tag: 'human', showAt: 17, doneAt: 21, working: 'reviewing changes…', done: 'approved ✓', live: true },
 ]

@@ -1,28 +1,30 @@
-import { heroChips, links } from '../data'
+import { heroAiChips, heroChips, links } from '../data'
 
 export function MenuBar() {
   return (
     <>
       <nav className="menubar mono" aria-label="Main">
         <span className="brand"><span className="dot" />AshOS</span>
-        <a href="#desk">Work</a>
-        <a href="#ai">AI Lab</a>
-        <a href="#agents">Agents</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <div className="menubar__links">
+          <a href="#desk">Work</a>
+          <a href="#ai">AI Lab</a>
+          <a href="#agents">Agents</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
         <span className="menubar__status">
           <span className="avatars" aria-hidden="true">
             <span className="avatars__live" />
             <span /><span /><span />
           </span>
-          agents: phase 1 in build
+          <span>agents<span className="hide-sm">: phase 1 in build</span></span>
         </span>
       </nav>
       <a href="#agents" className="statusbar mono">
-        <strong>🛠 BUILDING IN PUBLIC</strong>
-        <span>·</span><span>this site is becoming agent-run</span>
-        <span>·</span><span>phase 1 of 3 in progress</span>
-        <span className="underline">follow along →</span>
+        <strong>🤖 THIS WEBSITE IS MANAGED BY AI AGENTS</strong>
+        <span>·</span><span>every change approved by a human</span>
+        <span>·</span><span>phase 1 of 3 live-building</span>
+        <span className="underline">meet the crew →</span>
       </a>
     </>
   )
@@ -49,6 +51,7 @@ export function Hero() {
           </p>
           <div className="mono chips">
             {heroChips.map((c) => <span key={c}>{c}</span>)}
+            {heroAiChips.map((c) => <span key={c} className="chip--ai">✦ {c}</span>)}
           </div>
         </div>
         <div className="actions">

@@ -5,6 +5,19 @@ import { Window } from './Window'
 
 const commands = Object.keys(terminalOutput)
 
+/** Highlights the company in lines like "2022–2023  Role @ Company". */
+function renderLine(line: string) {
+  const at = line.indexOf(' @ ')
+  if (at < 0) return line
+  return (
+    <>
+      {line.slice(0, at)}
+      <span className="term__at"> @ </span>
+      <span className="term__company">{line.slice(at + 3)}</span>
+    </>
+  )
+}
+
 function Terminal() {
   const [cmd, setCmd] = useState(commands[0])
   return (
@@ -24,7 +37,7 @@ function Terminal() {
       </div>
       <div className="mono term__out" aria-live="polite">
         <div className="accent">$ {cmd}</div>
-        {terminalOutput[cmd].map((line, i) => <div key={i} className="term__line">{line}</div>)}
+        {terminalOutput[cmd].map((line, i) => <div key={i} className="term__line">{renderLine(line)}</div>)}
         <div className="accent">$ <span className="blink">▌</span></div>
       </div>
     </Window>

@@ -68,7 +68,7 @@ export function Agents() {
               <TrafficLights />
               <span className="window__title log__title">activity.log</span>
               <span>— {agent ? `${agent.name} plan` : 'human log'}</span>
-              <span className="log__note">written by hand for now</span>
+              <span className="log__note hide-sm">written by hand for now</span>
             </>
           }
         >
