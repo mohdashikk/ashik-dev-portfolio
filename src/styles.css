@@ -35,10 +35,9 @@ button { font: inherit; cursor: pointer; }
 .dots { background-image: radial-gradient(#ffffff1c 1px, transparent 1px); background-size: 22px 22px; }
 .mono { font-family: var(--font-mono); }
 .disp { font-family: var(--font-disp); }
-/* Stroke is drawn double-width under a background-coloured fill, which hides the
-   overlapping contour lines the variable font shows with a plain transparent stroke. */
-.outline { color: var(--bg); -webkit-text-stroke: 4px var(--fg); paint-order: stroke fill; }
-.outline--thin { -webkit-text-stroke-width: 3px; }
+/* Matches the design: a plain transparent stroke, so the variable font's
+   overlapping inner contours show through as part of the look. */
+.outline { color: transparent; -webkit-text-stroke: 2px var(--fg); }
 .no-stroke { -webkit-text-stroke: 0; }
 .accent { color: var(--accent); }
 .lilac { color: var(--lilac); }
